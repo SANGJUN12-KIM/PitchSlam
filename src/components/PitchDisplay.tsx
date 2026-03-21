@@ -16,17 +16,17 @@ export const PitchDisplay: React.FC<Props> = ({ currentPitch, isRecording, highe
   const noteName = noteParts ? noteParts[1] : '';
   const octave = noteParts ? noteParts[2] : '';
 
-  // Gauge: 0~1500Hz range, mapped to 0~180 degrees for semicircle
-  const maxHz = 1500;
+  // Gauge: 0~2000Hz range (matches pitch detection max), mapped to 0~180 degrees
+  const maxHz = 2000;
   const clampedPitch = Math.min(currentPitch, maxHz);
   const gaugePercent = isActive ? (clampedPitch / maxHz) * 100 : 0;
   const gaugeDeg = isActive ? (clampedPitch / maxHz) * 180 : 0;
 
-  // Color based on pitch height
+  // Color based on pitch height (use hex for inline style compatibility)
   const getGaugeColor = (pct: number) => {
-    if (pct < 33) return 'var(--color-primary)';
-    if (pct < 66) return 'var(--color-warning)';
-    return 'var(--color-danger)';
+    if (pct < 33) return '#00e676';
+    if (pct < 66) return '#ffab40';
+    return '#ff5252';
   };
 
   return (
@@ -74,9 +74,9 @@ export const PitchDisplay: React.FC<Props> = ({ currentPitch, isRecording, highe
             );
           })}
           {/* Hz labels */}
-          <text x="15" y="108" fill="var(--color-text-muted)" fontSize="8" textAnchor="middle">0</text>
-          <text x="100" y="12" fill="var(--color-text-muted)" fontSize="8" textAnchor="middle">750</text>
-          <text x="185" y="108" fill="var(--color-text-muted)" fontSize="8" textAnchor="middle">1500</text>
+          <text x="15" y="108" fill="#555566" fontSize="8" textAnchor="middle">0</text>
+          <text x="100" y="12" fill="#555566" fontSize="8" textAnchor="middle">1000</text>
+          <text x="185" y="108" fill="#555566" fontSize="8" textAnchor="middle">2000</text>
         </svg>
 
         {/* Center note display */}

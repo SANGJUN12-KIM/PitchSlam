@@ -29,9 +29,10 @@ export function usePitchDetection(): UsePitchDetectionReturn {
 
     const buffer = new Float32Array(analyser.current.fftSize);
     analyser.current.getFloatTimeDomainData(buffer);
-    const [pitch] = detector.current.findPitch(buffer, audioContext.current.sampleRate);
+    const [pitch, clarity] = detector.current.findPitch(buffer, audioContext.current.sampleRate);
 
-    if (pitch && !Number.isNaN(pitch) && pitch > 0) {
+    // clarity >= 0.9 for reliable readings, max 2000 Hz for human voice range
+    if (pitch && !Number.isNaN(pitch) && pitch > 50 && pitch <= 2000 && clarity >= 0.9) {
       pitchValues.current.push(pitch);
       setCurrentPitch(pitch);
     } else {

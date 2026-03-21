@@ -10,10 +10,10 @@ interface Props {
 }
 
 const getMedalColor = (index: number): string => {
-  if (index === 0) return 'var(--color-gold)';
-  if (index === 1) return 'var(--color-silver)';
-  if (index === 2) return 'var(--color-bronze)';
-  return 'var(--color-primary)';
+  if (index === 0) return '#FFD700';
+  if (index === 1) return '#C0C0C0';
+  if (index === 2) return '#CD7F32';
+  return '#00e676';
 };
 
 const getMedalEmoji = (index: number): string => {
